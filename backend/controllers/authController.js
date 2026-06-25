@@ -24,10 +24,12 @@ const registerUser = async (req, res) => {
       role,
     });
 
-    res.status(201).json({
-      message: "User registered successfully",
-      user,
-    });
+   const { password: _, ...userData } = user.toObject();
+
+res.status(201).json({
+  message: "User registered successfully",
+  user: userData,
+});
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -70,7 +72,7 @@ const loginUser = async (req, res) => {
     res.status(200).json({
       message: "Login successful",
       token,
-      user,
+      user: userData
     });
   } catch (error) {
     res.status(500).json({
